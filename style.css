@@ -1,0 +1,20 @@
+
+
+body.gk-theme {
+    background: #f4f4f4;
+    border: 15px solid #4CAF50;
+    border-image: linear-gradient(45deg, #4CAF50, #2196F3) 1;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+}
+
+.login-box {
+    margin-top: 150px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+}

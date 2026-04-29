@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        .correct { color: green; }
+        .wrong { color: red; }
+    </style>
+</head>
+<body>
+
+<h2 id="score"></h2>
+<div id="answers"></div>
+
+<script>
+let score = localStorage.getItem("score");
+let data = JSON.parse(localStorage.getItem("result"));
+
+document.getElementById("score").innerText =
+    "Your Score: " + score + "/10";
+
+let html = "";
+
+data.forEach((q, i) => {
+
+    let isCorrect = q.user === q.correct;
+
+    let symbol = isCorrect ? "✅" : "❌";
+    let className = isCorrect ? "correct" : "wrong";
+
+    html += `<p>${i+1}. ${q.question}</p>`;
+    
+    html += `<p class="${className}">
+                Your Answer: ${q.user} ${symbol}
+             </p>`;
+
+    // show correct answer only if wrong
+    if (!isCorrect) {
+        html += `<p class="correct">
+                    Correct Answer: ${q.correct} ✅
+                 </p>`;
+    }
+
+    html += `<hr>`;
+});
+
+document.getElementById("answers").innerHTML = html;
+</script>
+
+</body>
+</html>
